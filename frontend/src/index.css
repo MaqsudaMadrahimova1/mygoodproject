@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: #faf8f5;
+    --color-surface: #ffffff;
+    --color-border: #e8dfd0;
+    --color-text: #1a1410;
+    --color-muted: #7a6a58;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-600 text-white px-6 py-3 rounded-xl font-body font-medium
+           hover:bg-primary-700 active:scale-95 transition-all duration-200
+           shadow-warm hover:shadow-warm-lg;
+  }
+
+  .btn-outline {
+    @apply border border-primary-300 text-primary-700 px-6 py-3 rounded-xl font-body font-medium
+           hover:bg-primary-50 active:scale-95 transition-all duration-200;
+  }
+
+  .btn-ghost {
+    @apply text-sand-700 px-4 py-2 rounded-lg font-body font-medium
+           hover:bg-sand-100 active:scale-95 transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl border border-sand-100 shadow-card
+           hover:shadow-warm transition-all duration-300;
+  }
+
+  .input-field {
+    @apply w-full border border-sand-200 rounded-xl px-4 py-3 font-body text-sm
+           bg-white focus:outline-none focus:ring-2 focus:ring-primary-300
+           focus:border-primary-400 transition-all duration-200 placeholder:text-sand-400;
+  }
+
+  .section-title {
+    @apply font-display text-3xl md:text-4xl font-semibold text-sand-900 leading-tight;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-body font-medium;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: #d8c9b0; border-radius: 99px; }
+
+/* Page transitions */
+.page-enter { animation: fadeUp 0.4s ease forwards; }
